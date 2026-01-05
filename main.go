@@ -18,7 +18,7 @@ func serveConvert(w http.ResponseWriter, r *http.Request) {
 			fmt.Fprint(w, "Value could not be converted to celsius")
 		} else {
 			converted = true
-			fmt.Fprintf(w, "%q F = %q C", f, (f - 32.0) * (5.0/9.0))
+			fmt.Fprintf(w, "%q F = %v C", f, (float64(f) - 32.0) * (5.0/9.0))
 		}
 	}
 
@@ -26,10 +26,11 @@ func serveConvert(w http.ResponseWriter, r *http.Request) {
 		converted = true
 		c, ok := strconv.Atoi(values.Get("celcius"))
 		if (ok != nil) {
-			fmt.Fprint(w, "Value could not be converted to celsius")
+			fmt.Fprint(w, "Value could not be converted to fahrenheit")
+			fmt.Fprint(w, ok)
 		} else {
 			converted = true
-			fmt.Fprintf(w, "%q F = %q C", c, (c * (9.0/5.0)) + 32)
+			fmt.Fprintf(w, "%q F = %v C", c, (float64(c) * (9.0/5.0)) + 32)
 		}
 	}
 
